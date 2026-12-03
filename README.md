@@ -74,8 +74,7 @@ claimed to exist yet.
 
 ### 💻 Core Programming Languages & Core Systems
 
-- **Python 3.12** — the whole system is ONE file, `main.py`
-  (6,731 lines), pure standard library: `argparse`, `hashlib`, `json`,
+- **Python 3.12** — the whole system is `main.py` (1,175 lines) plus two registry data modules, `divisions_data.py` (2,967 lines) and `divisions_data2.py` (2,835 lines), pure standard library: `argparse`, `hashlib`, `json`,
   `os`, `statistics`, `sys`, `time`. Nothing else.
 - **One in-memory division registry** — 5423 `_div()` records with an
   identical key shape (`id, lane, name, codename, status, source_group,
@@ -469,7 +468,7 @@ network calls, no disk I/O in lookup paths), with measured microsecond
 local lookups (`latency` mode runs the self-test; it never claims
 literally 0.00 ms).
 
-### `main.py` — the whole engine (6,731 lines)
+### `main.py` — the engine (1,175 lines) + registry data modules (2,967 + 2,835 lines)
 
 ![main.py](https://raw.githubusercontent.com/kimanicollier44-cmyk/Q187x29/main/assets/scripts/script-main.png)
 
@@ -662,7 +661,7 @@ flowchart TD
    Q187x5, Q187x6, Q187x7, Q187x8, Q187x9, Q187x10, Q187x11, Q187x12,
    Q187x13, Q187x14, Q187x15, Q187x16, Q187x17, Q187x18, Q187x19, Q187x20,
    Q187x21, Q187x22, Q187x23, Q187x24, Q187x25, Q187x26, Q187x27, Q187x28
-   and Q187x29 collapse into a single file: 5423 divisions behind one
+   and Q187x29 collapse into a single engine: 5423 divisions behind one
    router instead of twenty-eight engines drifting apart.
 2. **The whole fleet in one registry.** All 87 of Darion's live quantum
    repos — every lab he actually built and pushed — merged and
@@ -771,7 +770,7 @@ flowchart TD
 - **Reviewers and auditors** — anyone who wants to verify a claim in
   this README can re-run `python main.py checks` and the test suite
   and watch the code re-prove it.
-- **Contributors and collaborators** — one file, one record shape,
+- **Contributors and collaborators** — one engine, one record shape,
   one router: the whole system can be learned from `main.py` in one
   sitting.
 
@@ -901,8 +900,10 @@ python make_cover.py   # rewrites assets/cover.png (2736x912)
 
 ```text
 Q187x29/
-├── main.py                  # the whole engine (6,731 lines): 5423-division registry,
+├── main.py                  # the engine (1,175 lines): 5423-division registry,
 │                            #   O(1) indexes, generic model, cycle, SIx Core, Argon DECIDER, CHECKS, CLI
+├── divisions_data.py        # registry data part 1 of 2 (2,967 lines): first half of the division records + identity snapshots
+├── divisions_data2.py       # registry data part 2 of 2 (2,835 lines): second half of the division records + identity snapshots
 ├── tests/
 │   └── test_main.py         # pytest suite (6,579 lines, 120 tests incl. embedded name snapshots)
 ├── conftest.py              # pytest bootstrap (4 lines): puts the repo root on sys.path
@@ -934,7 +935,7 @@ All measured on the shipped code, re-runnable on demand:
 
 - **Divisions:** 5423 total — 87 merged (source groups A 57 / B 23 /
   C 7) + 5336 planned, in 14 lanes, codenames `Q187-001`…`Q187-5423`
-- **Engine:** `main.py` 6,731 lines, pure Python 3.12 stdlib, zero
+- **Engine:** `main.py` 1,175 lines + 2 registry data modules (2,967 + 2,835 lines), pure Python 3.12 stdlib, zero
   runtime dependencies
 - **pytest:** 120 passed · **CHECKS:** 11000/11000
 - **Cycle receipt:** sha256
